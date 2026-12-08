@@ -4,6 +4,7 @@ const nextConfig = {
     return [
       // The generator grew into the official promo codes page generator.
       { source: '/generator', destination: '/promo-code-page-generator', permanent: true },
+      { source: '/generator/:path*', destination: '/promo-code-page-generator', permanent: true },
     ];
   },
   async headers() {

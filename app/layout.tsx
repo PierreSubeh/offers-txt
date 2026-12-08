@@ -104,7 +104,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href="/guides/how-to-get-promo-codes">Promo codes that work</a>
                 <a href="/guides/fake-coupon-codes">Fake coupon codes</a>
                 <a href="/guides/honey-extension-controversy">What happened with Honey</a>
+                <a href="/guides/honey-alternatives">Honey alternatives</a>
+                <a href="/guides/chatgpt-coupon-codes">ChatGPT coupon codes</a>
                 <a href="/guides/stop-coupon-code-leaks">Stop coupon code leaks</a>
+                <a href="/guides/shopify-discount-code-not-working">Shopify code not working</a>
                 <a href="/guides">All guides</a>
               </div>
               <div>
