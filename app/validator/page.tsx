@@ -18,7 +18,7 @@ export default function ValidatorPage() {
           </h1>
           <p className="lede">
             Paste an offers.json to validate it against OFFERS/1.0, or enter a domain to check its live file.
-            Every rule in the specification is enforced, including the Zero-Promo consistency rule and the
+            Every rule in the specification is enforced, including the Zero Promo consistency rule and the
             dated truth requirement for code offers.
           </p>
         </div>

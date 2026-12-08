@@ -4,7 +4,7 @@ import { SITE_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'OFFERS/1.0 Specification',
   description:
-    'The formal specification of offers.txt, the Promo Truth File: file format, publication locations, the Zero-Promo Assertion, the dead-codes ledger, private codes, and registry protocol.',
+    'The formal specification of offers.txt, the Promo Truth File: file format, publication locations, the Zero Promo Assertion, the dead-codes ledger, private codes, and registry protocol.',
 };
 
 
@@ -58,7 +58,7 @@ export default function Spec() {
           date it died, and optionally why.
         </p>
         <p>
-          <strong>The Zero-Promo Assertion.</strong> The top level boolean <code className="inline">no_active_codes</code>.
+          <strong>The Zero Promo Assertion.</strong> The top level boolean <code className="inline">no_active_codes</code>.
           When true, it is the publisher's authoritative statement that no valid public discount code exists at
           the time given in <code className="inline">updated</code>.
         </p>
@@ -91,7 +91,7 @@ export default function Spec() {
         <p>
           The top level <code className="inline">ttl_hours</code> field states how many hours a consumer may
           cache the file. When absent, the default is 24. A consumer MUST NOT rely on a cached copy older than
-          the TTL, and SHOULD refetch before asserting anything time sensitive, such as the Zero-Promo
+          the TTL, and SHOULD refetch before asserting anything time sensitive, such as the Zero Promo
           Assertion, from a copy near expiry. Publishers SHOULD update <code className="inline">updated</code>{' '}
           on every change.
         </p>
@@ -144,7 +144,7 @@ export default function Spec() {
             <tr>
               <td>no_active_codes</td>
               <td>yes</td>
-              <td>Boolean. The Zero-Promo Assertion, defined in section 5.</td>
+              <td>Boolean. The Zero Promo Assertion, defined in section 5.</td>
             </tr>
             <tr>
               <td>live_offers</td>
@@ -270,7 +270,7 @@ export default function Spec() {
           </tbody>
         </table>
 
-        <h2 id="zero-promo">5. The Zero-Promo Assertion</h2>
+        <h2 id="zero-promo">5. The Zero Promo Assertion</h2>
         <p>
           <code className="inline">no_active_codes</code> is the central primitive of OFFERS/1.0. When true, it is
           the publisher's authoritative, machine readable statement that no valid public discount code exists
@@ -280,7 +280,7 @@ export default function Spec() {
         <p>
           Absence needs asserting because consuming systems cannot distinguish "there is no code" from "I could
           not find the code" on their own. A missing deal is indistinguishable from a missed deal, so assistants
-          guess, and guessed codes fail at checkout. The Zero-Promo Assertion converts that silence into data:
+          guess, and guessed codes fail at checkout. The Zero Promo Assertion converts that silence into data:
           the correct answer to "is there a promo code for this store" becomes a citable no.
         </p>
         <div className="rule">
@@ -393,11 +393,11 @@ export default function Spec() {
           <li>
             <strong>Conforming publisher:</strong> serves the canonical location in section 3 with a file that
             validates against the schema, keeps <code className="inline">updated</code> current, and upholds
-            the code rules in 4.2.1 and the Zero-Promo rule in section 5.
+            the code rules in 4.2.1 and the Zero Promo rule in section 5.
           </li>
           <li>
             <strong>Conforming validator:</strong> enforces every MUST in this document, including the mutual
-            exclusion of code and code_hash, the ends_on requirement for code offers, and the Zero-Promo
+            exclusion of code and code_hash, the ends_on requirement for code offers, and the Zero Promo
             consistency rule.
           </li>
           <li>

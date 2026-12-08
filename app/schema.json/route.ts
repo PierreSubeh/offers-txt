@@ -6,7 +6,7 @@ const schema = {
   $id: `${SITE_URL}/schema.json`,
   title: 'OFFERS/1.0 offers.json',
   description:
-    'The Promo Truth File: the canonical, machine readable truth about a brand\'s promotions, including live offers, a dead-codes ledger, and the Zero-Promo Assertion. See ' + SITE_URL + '/spec',
+    'The Promo Truth File: the canonical, machine readable truth about a brand\'s promotions, including live offers, a dead-codes ledger, and the Zero Promo Assertion. See ' + SITE_URL + '/spec',
   type: 'object',
   required: ['version', 'publisher', 'updated', 'no_active_codes', 'live_offers', 'retired_codes'],
   additionalProperties: false,
@@ -36,7 +36,7 @@ const schema = {
   },
   allOf: [
     {
-      // The Zero-Promo Assertion: when true, no code bearing offer may be live.
+      // The Zero Promo Assertion: when true, no code bearing offer may be live.
       if: {
         properties: { no_active_codes: { const: true } },
         required: ['no_active_codes'],

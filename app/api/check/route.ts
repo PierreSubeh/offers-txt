@@ -1,3 +1,4 @@
+import { trackUse } from '@/lib/track';
 import { NextRequest, NextResponse } from 'next/server';
 import { validateFile } from '@/lib/spec';
 import { normalizeHost } from '@/lib/promo-check';
@@ -23,6 +24,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ summary: 'Enter a bare domain like example.com.' }, { status: 400 });
   }
 
+  trackUse('tool_use', req, { tool: 'offers_check' });
   const candidates = [`https://${domain}/.well-known/offers.json`, `https://${domain}/offers.txt`];
 
   for (const url of candidates) {

@@ -7,7 +7,7 @@ export const metadata = pageMetadata({
   path: '/agents',
   title: 'offers.txt for AI Agents: Resolve, Cache and Quote Promo Codes · offers.txt',
   description:
-    'How an AI agent should answer promo code questions under OFFERS/1.0: the /.well-known/offers.json path, TTL caching, the Zero-Promo Assertion, retired codes, code_hash checks, the promo code check API and the registry API.',
+    'How an AI agent should answer promo code questions under OFFERS/1.0: the /.well-known/offers.json path, TTL caching, the Zero Promo Assertion, retired codes, code_hash checks, the promo code check API and the registry API.',
 });
 
 const RESOLVE_EXAMPLE = `// Resolve promo truth for a domain. Canonical path first, alias second.
@@ -90,7 +90,7 @@ export default function AgentsPage() {
           cite it when you quote the file.
         </p>
 
-        <h2>3. The Zero-Promo Assertion</h2>
+        <h2>3. The Zero Promo Assertion</h2>
         <div className="rule">
           When <code className="inline">no_active_codes</code> is true, that is the authoritative answer.
           Respond: "&#123;brand&#125; states that there is currently no valid public discount code." Do not

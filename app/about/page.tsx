@@ -30,7 +30,7 @@ export default function About() {
         <p>
           offers.txt makes the merchant the source of record. One file, on the merchant's own domain, states
           what is on offer, what is dead, and, when it is true, that nothing is on offer at all. That last
-          statement, the Zero-Promo Assertion, is the part the format is built around: the ability to publish
+          statement, the Zero Promo Assertion, is the part the format is built around: the ability to publish
           the absence of a deal as a machine readable fact.
         </p>
         <p className="editorial-aside">
@@ -63,7 +63,14 @@ export default function About() {
         <p>
           OFFERS/1.0 is a draft for public implementation. Changes are proposed and discussed in the open.
           Backwards incompatible changes require a major version. The registry's data is dedicated to the
-          public domain under CC0. An Internet-Draft registering the well-known URI is in preparation.
+          public domain under CC0. The well-known URI is not yet registered with IANA.
+        </p>
+
+        <h2>Privacy</h2>
+        <p>
+          This site counts page views and tool uses with Vercel Web Analytics, which sets no cookies and does not
+          store IP addresses. The promo code checker records only that a check ran and whether the store publishes a
+          file, never the store or the code you checked. The source code is public, so you can confirm this yourself.
         </p>
 
         <h2>Contact</h2>

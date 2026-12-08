@@ -7,7 +7,7 @@ export function GET() {
   "info": {
     "title": "offers.txt public API",
     "version": "1.0.0",
-    "description": "Public endpoints of offers.txt: the promo code check, the offers file validator, and the OFFERS/1.0 registry (validated snapshots, Zero-Promo Assertions). Every user supplied domain is fetched with SSRF protection, and public endpoints are rate limited per IP. Registry data CC0. Spec: ${SITE_URL}/spec. Guides: ${SITE_URL}/guides",
+    "description": "Public endpoints of offers.txt: the promo code check, the offers file validator, and the OFFERS/1.0 registry (validated snapshots, Zero Promo Assertions). Every user supplied domain is fetched with SSRF protection, and public endpoints are rate limited per IP. Registry data CC0. Spec: ${SITE_URL}/spec. Guides: ${SITE_URL}/guides",
     "contact": {
       "email": "hello@xfirm.io"
     },

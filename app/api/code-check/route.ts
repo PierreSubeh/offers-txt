@@ -1,3 +1,4 @@
+import { trackUse } from '@/lib/track';
 import { NextRequest, NextResponse } from 'next/server';
 import { safeFetchText, BlockedAddressError } from '@/lib/safe-fetch';
 import { clientIp, createRateLimiter } from '@/lib/rate-limit';
@@ -80,6 +81,7 @@ async function handle(siteInput: string | null, codeInput: string | null, req: N
   }
 
   const loaded = await loadFile(host);
+  trackUse('tool_use', req, { tool: 'promo_code_check', file: loaded.kind });
   let result: CheckResult;
   if (loaded.kind === 'error') {
     result = unreachableResult(host, code, loaded.reason);

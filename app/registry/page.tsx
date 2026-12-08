@@ -25,7 +25,7 @@ const datasetJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: 'offers.txt public registry',
-  description: 'The public index of domains publishing verified OFFERS/1.0 promo truth files, with live and retired code counts and Zero-Promo Assertions. CC0 public domain.',
+  description: 'The public index of domains publishing verified OFFERS/1.0 promo truth files, with live and retired code counts and Zero Promo Assertions. CC0 public domain.',
   license: 'https://creativecommons.org/publicdomain/zero/1.0/',
   creator: { '@type': 'Person', name: 'Pierre Subeh', url: 'https://www.pierresubeh.com' },
   distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE_URL}/api/registry.json` }],

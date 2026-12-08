@@ -1,3 +1,4 @@
+import { trackUse } from '@/lib/track';
 import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
 import { validateFile } from '@/lib/spec';
@@ -123,6 +124,7 @@ export async function POST(req: NextRequest) {
     pingIndexNow([`${SITE_URL}/registry`, `${SITE_URL}/api/registry.json`]);
   }
 
+  trackUse('registry_submit', req, { site: 'offers', verified });
   return NextResponse.json({
     ok: true,
     domain,

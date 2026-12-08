@@ -16,7 +16,7 @@ export async function GET() {
   return NextResponse.json({
     title: 'offers.txt public registry',
     description:
-      'The public index of domains that publish promo truth under OFFERS/1.0: live offers, retired codes, and the Zero-Promo Assertion, each fetched and validated from the publisher\'s own domain.',
+      'The public index of domains that publish promo truth under OFFERS/1.0: live offers, retired codes, and the Zero Promo Assertion, each fetched and validated from the publisher\'s own domain.',
     spec: `${SITE_URL}/spec`,
     home: SITE_URL,
     agents: `${SITE_URL}/agents`,

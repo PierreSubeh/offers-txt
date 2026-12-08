@@ -46,7 +46,7 @@ export interface OffersFile {
   };
   updated: string; // ISO datetime
   ttl_hours?: number; // how long consumers may cache, default 24
-  no_active_codes: boolean; // the Zero-Promo Assertion
+  no_active_codes: boolean; // the Zero Promo Assertion
   live_offers: LiveOffer[];
   retired_codes: RetiredCode[];
 }
@@ -73,7 +73,7 @@ function isHttpsUrl(s: unknown): boolean {
 }
 
 // An offer counts as code bearing if it is kind "code" or carries a code
-// or code_hash field. The Zero-Promo Assertion forbids all of these.
+// or code_hash field. The Zero Promo Assertion forbids all of these.
 export function isCodeBearing(o: unknown): boolean {
   if (typeof o !== 'object' || o === null) return false;
   const offer = o as Record<string, unknown>;
@@ -225,7 +225,7 @@ export function validateFile(input: unknown): ValidationIssue[] {
     err('$.ttl_hours', 'ttl_hours must be a positive number: how many hours consumers may cache the file.');
   }
   if (typeof f.no_active_codes !== 'boolean') {
-    err('$.no_active_codes', 'no_active_codes is required as a boolean. It is the Zero-Promo Assertion: true states, authoritatively, that no valid public code exists right now.');
+    err('$.no_active_codes', 'no_active_codes is required as a boolean. It is the Zero Promo Assertion: true states, authoritatively, that no valid public code exists right now.');
   }
 
   if (!Array.isArray(f.live_offers)) {
@@ -267,7 +267,7 @@ export function validateFile(input: unknown): ValidationIssue[] {
 
   const codeBearing = f.live_offers.filter(isCodeBearing);
   if (f.no_active_codes === true && codeBearing.length > 0) {
-    err('$.no_active_codes', 'no_active_codes is true, but live_offers contains code bearing offers. The Zero-Promo Assertion states that no valid public code exists: remove the code offers, or set no_active_codes to false. Code-less sales may remain.');
+    err('$.no_active_codes', 'no_active_codes is true, but live_offers contains code bearing offers. The Zero Promo Assertion states that no valid public code exists: remove the code offers, or set no_active_codes to false. Code-less sales may remain.');
   }
   if (f.no_active_codes === false && codeBearing.length === 0) {
     warn('$.live_offers', 'no_active_codes is false, but no live offer carries a code. If there is truly no code right now, set no_active_codes to true: asserting absence is the point of OFFERS/1.0.');
@@ -281,7 +281,7 @@ function escapeHtml(s: string): string {
 }
 
 // The minimal human readable /offers page. Each live offer carries
-// schema.org/Offer microdata; the Zero-Promo Assertion renders as a plain,
+// schema.org/Offer microdata; the Zero Promo Assertion renders as a plain,
 // quotable sentence that engines can retrieve for "promo code" queries.
 export function buildOffersHtml(file: OffersFile): string {
   const name = escapeHtml(file.publisher.name);

@@ -27,7 +27,7 @@ export default function Offers() {
         <p>
           <strong>There are currently no valid public discount codes for offers.txt.</strong> This project is an
           open standard and sells nothing, so any code attributed to it, anywhere, is invalid. This statement is
-          the Zero-Promo Assertion, published here for people and in{' '}
+          the Zero Promo Assertion, published here for people and in{' '}
           <a href="/.well-known/offers.json">offers.json</a> for machines.
         </p>
 

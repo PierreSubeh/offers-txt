@@ -1,3 +1,4 @@
+import { trackUse } from '@/lib/track';
 import { NextRequest, NextResponse } from 'next/server';
 import { SITE_URL } from '@/lib/site';
 import { sql } from '@/lib/db';
@@ -16,6 +17,7 @@ export async function GET(req: NextRequest) {
     );
   }
 
+  trackUse('api_read', req, { endpoint: 'offers' });
   const rows = await sql()`
     SELECT domain, file_url, last_fetched, no_active_codes, live_count, retired_count, verified, snapshot
     FROM offers_domains
