@@ -11,15 +11,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: './' },
   title: {
-    default: 'offers.txt · The Promo Truth File',
+    default: 'offers.txt · Official Promo Code Answers for Stores and Shoppers',
     template: '%s · offers.txt',
   },
   description:
-    'The open standard that makes a brand the canonical source of truth about its own promotions. Publish live offers, retired codes, and the authoritative statement that no code exists, where AI agents and engines can read it.',
+    'Free tools for honest promo codes: check whether a coupon code is real, and build an official promo codes page that tells shoppers the truth about your discounts.',
   openGraph: {
-    title: 'offers.txt · The Promo Truth File',
+    title: 'offers.txt · Official Promo Code Answers for Stores and Shoppers',
     description:
-      'AI assistants recommend coupon codes that are dead, fake, or were never yours. OFFERS/1.0 is the machine readable truth about your promotions, including the authority to say: there is no code.',
+      'Check whether a promo code is real, or build the official promo codes page your shoppers are searching for. Free, no signup.',
     url: SITE_URL,
     siteName: 'offers.txt',
     type: 'website',
@@ -34,7 +34,7 @@ const jsonLd = {
       '@type': 'WebSite',
       name: 'offers.txt',
       url: SITE_URL,
-      description: 'The Promo Truth File: an open standard letting any brand publish the canonical, machine readable truth about its promotions, including the authority to assert that no public discount code exists.',
+      description: 'Free tools and guides for honest promo codes: a promo code checker, an official promo codes page generator, and offers.json, the open file format a store uses to publish its real codes.',
       publisher: { '@id': 'https://firstpartytruth.vercel.app/#org' },
     },
     {
@@ -57,13 +57,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a className="wordmark" href="/">
               offers<span>.txt</span>
             </a>
-            <nav className="site-nav">
-              <a href="/spec">Spec</a>
-              <a href="/validator">Validator</a>
-              <a href="/generator">Generator</a>
-              <a href="/registry">Registry</a>
-              <a href="/agents">Agents</a>
-              <a href="/about">About</a>
+            <nav className="site-nav" aria-label="Main">
+              <a href="/promo-code-checker">Code checker</a>
+              <a href="/promo-code-page-generator">Official page generator</a>
+              <a href="/guides">Guides</a>
+              <details className="nav-dev">
+                <summary>For developers</summary>
+                <div className="nav-dev-menu">
+                  <a href="/spec">Specification</a>
+                  <a href="/validator">Validator</a>
+                  <a href="/registry">Registry</a>
+                  <a href="/agents">For AI agents</a>
+                  <a href="/about">About</a>
+                </div>
+              </details>
             </nav>
           </div>
         </header>
@@ -83,23 +90,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="cols">
               <div>
                 <h4>offers.txt</h4>
-                <p style={{ color: 'var(--ink-soft)', fontSize: 14.5, maxWidth: 380 }}>
-                  The Promo Truth File. An open standard that makes every brand the canonical, machine readable
-                  source of truth about its own promotions, including the authority to state that no code exists.
-                  Free forever. No permission required.
+                <p className="footer-blurb">
+                  Free tools for honest promo codes. Shoppers can check whether a code is real. Store owners can
+                  publish the official answer to the question every checkout creates: is there a code? Free, no
+                  signup, no affiliate links.
                 </p>
+                <a href="/promo-code-checker">Promo code checker</a>
+                <a href="/promo-code-page-generator">Official promo codes page generator</a>
               </div>
               <div>
-                <h4>Standard</h4>
+                <h4>Guides</h4>
+                <a href="/guides/invalid-promo-code">Invalid promo code</a>
+                <a href="/guides/how-to-get-promo-codes">Promo codes that work</a>
+                <a href="/guides/fake-coupon-codes">Fake coupon codes</a>
+                <a href="/guides/honey-extension-controversy">What happened with Honey</a>
+                <a href="/guides/stop-coupon-code-leaks">Stop coupon code leaks</a>
+                <a href="/guides">All guides</a>
+              </div>
+              <div>
+                <h4>For developers</h4>
                 <a href="/spec">OFFERS/1.0 specification</a>
                 <a href="/schema.json">JSON Schema</a>
                 <a href="/validator">Validator</a>
-                <a href="/generator">Generator</a>
-              </div>
-              <div>
-                <h4>Registry</h4>
                 <a href="/registry">Public registry</a>
-                <a href="/api/registry.json">Registry JSON feed</a>
                 <a href="/agents">Documentation for AI agents</a>
                 <a href="/.well-known/offers.json">Our own offers.json</a>
               </div>

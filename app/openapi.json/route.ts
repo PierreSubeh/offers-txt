@@ -109,6 +109,22 @@ export function GET() {
         }
       }
     },
+    "/api/code-check": {
+      "get": {
+        "summary": "Check a promo code against a store's published offers file",
+        "operationId": "checkPromoCode",
+        "description": "Fetches https://{site}/.well-known/offers.json (then /offers.txt) with SSRF protection and reports what the store's own file says about the code: live, live_private, live_expired, live_not_started, retired, no_public_codes, not_listed, no_file, or unreachable. Never asserts validity without the store's file. Rate limited per IP. POST with a JSON body {site, code} is also accepted.",
+        "parameters": [
+          { "name": "site", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "code", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Verdict object under result" },
+          "400": { "description": "Invalid site or code, or a non public address" },
+          "429": { "description": "Rate limited" }
+        }
+      }
+    },
     "/schema.json": {
       "get": {
         "summary": "OFFERS/1.0 JSON Schema",

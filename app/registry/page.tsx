@@ -71,7 +71,7 @@ export default async function RegistryPage() {
           {rows.length === 0 ? (
             <p style={{ color: 'var(--ink-soft)' }}>
               The registry opened today.{' '}
-              <a href="/generator" style={{ color: 'var(--accent)' }}>Register the first domain.</a>
+              <a href="/promo-code-page-generator" style={{ color: 'var(--accent)' }}>Register the first domain.</a>
             </p>
           ) : (
             <div className="ledger-ruled">

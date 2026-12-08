@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      // The generator grew into the official promo codes page generator.
+      { source: '/generator', destination: '/promo-code-page-generator', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
