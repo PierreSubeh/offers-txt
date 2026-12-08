@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { SITE_URL } from '@/lib/site';
 import { sql } from '@/lib/db';
 
 export const runtime = 'nodejs';
@@ -39,7 +40,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         error: `No cached offers file for ${domain}.`,
-        guidance: `Fetch https://${domain}/.well-known/offers.json directly (falling back to https://${domain}/offers.txt). If the domain publishes a valid file, it can register at https://offerstxt.vercel.app to appear here.`,
+        guidance: `Fetch https://${domain}/.well-known/offers.json directly (falling back to https://${domain}/offers.txt). If the domain publishes a valid file, it can register through ${SITE_URL}/promo-code-page-generator (or POST ${SITE_URL}/api/registry) to appear here.`,
       },
       { status: 404 }
     );

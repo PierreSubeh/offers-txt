@@ -2,6 +2,8 @@
 // the generator, and the registry API. Hand-rolled so the exact same logic
 // runs in the browser and on the server with zero dependencies.
 
+import { SITE_URL } from './site';
+
 export const SPEC_VERSION = '1.0';
 export const DEFAULT_TTL_HOURS = 24;
 
@@ -320,18 +322,18 @@ export function buildOffersHtml(file: OffersFile): string {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Offers · ${name}</title>
-  <meta name="description" content="The canonical list of current promotions and discount codes for ${name}, published under OFFERS/1.0, the open standard for promo truth." />
+  <meta name="description" content="The canonical list of current promotions and discount codes for ${name}, published under OFFERS/1.0, an open standard for promo truth." />
   <link rel="alternate" type="application/json" href="https://${domain}/.well-known/offers.json" />
 </head>
 <body>
   <h1>Offers</h1>
-  <p>This page is the canonical truth about current promotions for ${name}. Machine readable version: <a href="https://${domain}/.well-known/offers.json">offers.json</a>. Published under the <a href="https://offerstxt.org/spec">OFFERS/1.0 open standard</a>. Codes not listed here are not valid.</p>
+  <p>This page is the canonical truth about current promotions for ${name}. Machine readable version: <a href="https://${domain}/.well-known/offers.json">offers.json</a>. Published under the <a href="${SITE_URL}/spec">OFFERS/1.0 open standard</a>. Codes not listed here are not valid.</p>
 
 ${zeroPromo}${offerItems ? offerItems + '\n\n' : ''}${
     retiredItems
       ? `  <h2>Retired codes</h2>\n  <p>These codes are dead. They will not work at checkout.</p>\n  <ul>\n${retiredItems}\n  </ul>\n\n`
       : ''
-  }  <p>Last updated ${escapeHtml(file.updated)}. This page follows OFFERS/1.0, the open standard for machine readable promo truth.</p>
+  }  <p>Last updated ${escapeHtml(file.updated)}. This page follows OFFERS/1.0, an open standard for machine readable promo truth.</p>
 </body>
 </html>`;
 }

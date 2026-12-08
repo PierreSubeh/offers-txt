@@ -7,7 +7,7 @@ import { SITE_URL } from '@/lib/site';
 export const runtime = 'nodejs';
 
 const DOMAIN_PATTERN = /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
-const CRAWLER_UA = 'offers.txt registry crawler (+https://offerstxt.vercel.app)';
+const CRAWLER_UA = `offers.txt registry crawler (+${SITE_URL})`;
 
 interface CrawlResult {
   fileUrl: string | null;
@@ -128,7 +128,7 @@ export async function GET() {
   `;
   return NextResponse.json({
     registry: 'offers.txt public registry',
-    spec: 'https://offerstxt.vercel.app/spec',
+    spec: `${SITE_URL}/spec`,
     license: 'CC0 public domain',
     count: rows.length,
     domains: rows,

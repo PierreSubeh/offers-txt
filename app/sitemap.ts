@@ -4,7 +4,7 @@ import { GUIDES } from '@/lib/guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_URL;
-  const updated = new Date('2026-09-14T00:00:00Z');
+  const updated = new Date('2026-12-08T00:00:00Z');
   const main: { path: string; priority: number; freq: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
     { path: '', priority: 1, freq: 'weekly' },
     { path: '/promo-code-checker', priority: 0.9, freq: 'weekly' },

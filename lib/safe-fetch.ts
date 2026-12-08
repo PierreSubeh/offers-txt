@@ -10,6 +10,7 @@ import http from 'node:http';
 import https from 'node:https';
 import dns from 'node:dns';
 import net from 'node:net';
+import { SITE_URL } from './site';
 
 export const MAX_REDIRECTS = 5;
 export const MAX_BYTES = 1024 * 1024;
@@ -206,7 +207,7 @@ function requestOnce(u: URL, deadline: number, userAgent: string): Promise<{ sta
 
 export async function safeFetchText(
   url: string,
-  userAgent = 'offers.txt promo code checker (+https://offerstxt.vercel.app/promo-code-checker)'
+  userAgent = `offers.txt promo code checker (+${SITE_URL}/promo-code-checker)`
 ): Promise<SafeResponse> {
   const deadline = Date.now() + TIMEOUT_MS;
   let current = checkUrl(url);

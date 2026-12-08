@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
+import { SITE_URL } from '@/lib/site';
 
 const schema = {
   $schema: 'https://json-schema.org/draft/2020-12/schema',
-  $id: 'https://offerstxt.vercel.app/schema.json',
+  $id: `${SITE_URL}/schema.json`,
   title: 'OFFERS/1.0 offers.json',
   description:
-    'The Promo Truth File: the canonical, machine readable truth about a brand\'s promotions, including live offers, a dead-codes ledger, and the Zero-Promo Assertion. See https://offerstxt.vercel.app/spec',
+    'The Promo Truth File: the canonical, machine readable truth about a brand\'s promotions, including live offers, a dead-codes ledger, and the Zero-Promo Assertion. See ' + SITE_URL + '/spec',
   type: 'object',
   required: ['version', 'publisher', 'updated', 'no_active_codes', 'live_offers', 'retired_codes'],
   additionalProperties: false,

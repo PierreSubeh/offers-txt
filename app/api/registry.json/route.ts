@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sql } from '@/lib/db';
+import { SITE_URL } from '@/lib/site';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -16,9 +17,9 @@ export async function GET() {
     title: 'offers.txt public registry',
     description:
       'The public index of domains that publish promo truth under OFFERS/1.0: live offers, retired codes, and the Zero-Promo Assertion, each fetched and validated from the publisher\'s own domain.',
-    spec: 'https://offerstxt.vercel.app/spec',
-    home: 'https://offerstxt.vercel.app',
-    agents: 'https://offerstxt.vercel.app/agents',
+    spec: `${SITE_URL}/spec`,
+    home: SITE_URL,
+    agents: `${SITE_URL}/agents`,
     license: 'CC0 public domain',
     updated: new Date().toISOString(),
     count: rows.length,

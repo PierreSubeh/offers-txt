@@ -70,7 +70,7 @@ export default async function RegistryPage() {
           </p>
           {rows.length === 0 ? (
             <p style={{ color: 'var(--ink-soft)' }}>
-              The registry opened today.{' '}
+              No domains are on the registry yet.{' '}
               <a href="/promo-code-page-generator" style={{ color: 'var(--accent)' }}>Register the first domain.</a>
             </p>
           ) : (

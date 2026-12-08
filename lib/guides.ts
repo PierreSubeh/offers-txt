@@ -11,8 +11,8 @@ export interface GuideMeta {
   related: string[]; // sibling slugs
 }
 
-export const LAST_CHECKED = 'September 2026';
-const PUBLISHED = '2026-09-14';
+export const LAST_CHECKED = 'December 2026';
+const PUBLISHED = '2026-12-08';
 
 export const GUIDES: GuideMeta[] = [
   {

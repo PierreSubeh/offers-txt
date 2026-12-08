@@ -42,7 +42,7 @@ const SAMPLE = `{
     "name": "Alpine Supply Co.",
     "domain": "alpinesupply.com"
   },
-  "updated": "2026-09-14T09:00:00Z",
+  "updated": "2026-12-08T09:00:00Z",
   "ttl_hours": 24,
   "no_active_codes": false,
   "live_offers": [
@@ -55,7 +55,7 @@ const SAMPLE = `{
       "value": 15,
       "scope": "Full price trail footwear only",
       "url": "https://alpinesupply.com/sale",
-      "ends_on": "2026-10-15"
+      "ends_on": "2027-01-15"
     }
   ],
   "retired_codes": [
@@ -204,7 +204,7 @@ export default async function Home() {
             <div className="receipt perf page-specimen" aria-label="Example official promo codes page">
               <span className="receipt-label">Example · alpinesupply.com/pages/promo-codes</span>
               <h3>Does Alpine Supply Co. Have Promo Codes?</h3>
-              <p>Last updated September 14, 2026.</p>
+              <p>Last updated December 8, 2026.</p>
               <h3>Does Alpine Supply Co. have a promo code right now?</h3>
               <p>
                 <strong>No public promo codes right now.</strong> When we run a public promotion, it will be listed here
