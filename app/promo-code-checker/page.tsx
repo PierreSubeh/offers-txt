@@ -68,6 +68,34 @@ export default function PromoCodeChecker() {
       <section className="band" style={{ paddingTop: 36 }}>
         <div className="wrap-narrow">
           <CheckerClient />
+          <div className="receipt perf" style={{ marginTop: 40 }} id="limits">
+            <span className="receipt-label">What this checker can and cannot know</span>
+            <div className="two-col" style={{ gap: 28, marginTop: 6 }}>
+              <div>
+                <h3 className="fieldset-title" style={{ marginTop: 0 }}>It can tell you</h3>
+                <ul className="steps">
+                  <li>Whether the store publishes an official code list at /.well-known/offers.json or /offers.txt.</li>
+                  <li>What that list says about your code: live with its terms and end date, no longer working, or not listed.</li>
+                  <li>Whether the store states it has no public codes right now.</li>
+                  <li>Whether a private code you hold matches a fingerprint the store published.</li>
+                  <li>When the store last updated its list.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="fieldset-title" style={{ marginTop: 0 }}>It cannot tell you</h3>
+                <ul className="steps">
+                  <li>Whether a code works at a store that publishes no list. Nobody outside the store can.</li>
+                  <li>Whether your cart, account or country meets the code&apos;s terms.</li>
+                  <li>Whether a usage limit has already been reached.</li>
+                  <li>Anything a coupon site, extension or chatbot claims. It never calls a code valid on their word.</li>
+                </ul>
+              </div>
+            </div>
+            <p style={{ color: 'var(--ink-soft)', fontSize: 14.5, marginTop: 14 }}>
+              The checker never tries a code at the store&apos;s checkout and does not store the codes you enter. It calls a
+              code live only when the store&apos;s own file lists it.
+            </p>
+          </div>
         </div>
       </section>
 

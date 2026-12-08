@@ -3,10 +3,13 @@ import { sql } from '@/lib/db';
 import { validateFile } from '@/lib/spec';
 import { pingIndexNow } from '@/lib/indexnow';
 import { SITE_URL } from '@/lib/site';
+import { normalizeHost } from '@/lib/promo-check';
+import { safeFetchText, BlockedAddressError } from '@/lib/safe-fetch';
+import { clientIp, createRateLimiter } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
-const DOMAIN_PATTERN = /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
+const rateLimited = createRateLimiter(6);
 const CRAWLER_UA = `offers.txt registry crawler (+${SITE_URL})`;
 
 interface CrawlResult {
@@ -14,6 +17,7 @@ interface CrawlResult {
   httpStatus: number | null;
   file: unknown | null;
   parseFailed: boolean;
+  blocked: boolean;
 }
 
 async function crawlDomain(domain: string): Promise<CrawlResult> {
@@ -25,28 +29,36 @@ async function crawlDomain(domain: string): Promise<CrawlResult> {
   let parseFailed = false;
   for (const url of candidates) {
     try {
-      const res = await fetch(url, {
-        signal: AbortSignal.timeout(6000),
-        headers: { 'User-Agent': CRAWLER_UA, Accept: 'application/json, text/plain' },
-      });
+      // safe-fetch refuses private, loopback and link local addresses and
+      // revalidates every redirect hop.
+      const res = await safeFetchText(url, CRAWLER_UA);
       lastStatus = res.status;
-      if (!res.ok) continue;
+      if (res.status !== 200) continue;
       try {
         // The /offers.txt alias may be served as text/plain; parse the body as JSON either way.
-        const file = JSON.parse(await res.text());
-        return { fileUrl: url, httpStatus: res.status, file, parseFailed: false };
+        const file = JSON.parse(res.body);
+        return { fileUrl: res.url, httpStatus: res.status, file, parseFailed: false, blocked: false };
       } catch {
         parseFailed = true;
         continue;
       }
-    } catch {
+    } catch (e) {
+      if (e instanceof BlockedAddressError) {
+        return { fileUrl: null, httpStatus: null, file: null, parseFailed: false, blocked: true };
+      }
       // network error or timeout: try the next candidate
     }
   }
-  return { fileUrl: null, httpStatus: lastStatus, file: null, parseFailed };
+  return { fileUrl: null, httpStatus: lastStatus, file: null, parseFailed, blocked: false };
 }
 
 export async function POST(req: NextRequest) {
+  if (rateLimited(clientIp(req))) {
+    return NextResponse.json(
+      { error: 'Too many registrations from your connection. Wait a minute and try again.' },
+      { status: 429, headers: { 'Retry-After': '60' } }
+    );
+  }
   let body: { domain?: string };
   try {
     body = await req.json();
@@ -54,12 +66,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Body must be JSON with a domain field.' }, { status: 400 });
   }
 
-  const domain = body.domain?.toLowerCase().trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-  if (!domain || !DOMAIN_PATTERN.test(domain)) {
+  const domain = normalizeHost(body.domain ?? '');
+  if (!domain) {
     return NextResponse.json({ error: 'domain must be a bare domain (example.com).' }, { status: 400 });
   }
 
   const crawl = await crawlDomain(domain);
+  if (crawl.blocked) {
+    // Never record a domain that points at a non public address.
+    return NextResponse.json({ error: `${domain} does not resolve to a public website.` }, { status: 400 });
+  }
 
   let verified = false;
   let noActiveCodes: boolean | null = null;

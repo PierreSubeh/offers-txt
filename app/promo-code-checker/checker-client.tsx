@@ -405,13 +405,16 @@ export default function CheckerClient() {
               </div>
             ) : null}
           </div>
-          {result.notes.length > 0 ? (
-            <div className="result-notes">
-              {result.notes.map((n) => (
-                <p key={n}>{n}</p>
-              ))}
-            </div>
-          ) : null}
+          <div className="result-notes">
+            {result.notes.map((n) => (
+              <p key={n}>{n}</p>
+            ))}
+            <p>
+              {result.verdict === 'no_file' || result.verdict === 'unreachable'
+                ? 'The checker has not judged this code. Without the store’s own published list, no website can tell you whether it is valid.'
+                : 'This answer repeats the store’s own published list. The checker does not try the code at checkout, and it cannot see your cart, your account, or whether a usage limit has been reached.'}
+            </p>
+          </div>
         </div>
       ) : null}
 

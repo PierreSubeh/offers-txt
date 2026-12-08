@@ -1,32 +1,40 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { validateFile } from '@/lib/spec';
+import { normalizeHost } from '@/lib/promo-check';
+import { safeFetchText, BlockedAddressError } from '@/lib/safe-fetch';
+import { clientIp, createRateLimiter } from '@/lib/rate-limit';
+import { SITE_URL } from '@/lib/site';
 
 export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
-const DOMAIN_PATTERN = /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
+const rateLimited = createRateLimiter(12);
+const USER_AGENT = `offers.txt validator (+${SITE_URL}/validator)`;
 
 export async function GET(req: NextRequest) {
-  const domain = req.nextUrl.searchParams.get('domain')?.toLowerCase().trim();
-  if (!domain || !DOMAIN_PATTERN.test(domain)) {
+  if (rateLimited(clientIp(req))) {
+    return NextResponse.json(
+      { summary: 'Too many checks from your connection. Wait a minute and try again.' },
+      { status: 429, headers: { 'Retry-After': '60' } }
+    );
+  }
+  const domain = normalizeHost(req.nextUrl.searchParams.get('domain') ?? '');
+  if (!domain) {
     return NextResponse.json({ summary: 'Enter a bare domain like example.com.' }, { status: 400 });
   }
 
-  const candidates = [
-    `https://${domain}/.well-known/offers.json`,
-    `https://${domain}/offers.txt`,
-  ];
+  const candidates = [`https://${domain}/.well-known/offers.json`, `https://${domain}/offers.txt`];
 
   for (const url of candidates) {
     try {
-      const res = await fetch(url, {
-        signal: AbortSignal.timeout(6000),
-        headers: { 'User-Agent': 'offers.txt validator (+https://offerstxt.vercel.app)', Accept: 'application/json, text/plain' },
-      });
-      if (!res.ok) continue;
+      // Every outbound request goes through safe-fetch: public addresses only,
+      // redirects revalidated hop by hop, size and time capped.
+      const res = await safeFetchText(url, USER_AGENT);
+      if (res.status !== 200) continue;
       let file: unknown;
       try {
         // The /offers.txt alias may be served as text/plain; parse the body as JSON either way.
-        file = JSON.parse(await res.text());
+        file = JSON.parse(res.body);
       } catch {
         continue;
       }
@@ -37,16 +45,19 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({
         summary:
           errors === 0
-            ? `Found a conforming offers file at ${url}: ${shape}. Loaded into the editor.`
-            : `Found an offers file at ${url}, but it has ${errors} validation error(s). Loaded into the editor for review.`,
+            ? `Found a conforming offers file at ${res.url}: ${shape}. Loaded into the editor.`
+            : `Found an offers file at ${res.url}, but it has ${errors} validation error(s). Loaded into the editor for review.`,
         file,
       });
-    } catch {
-      // try next
+    } catch (e) {
+      if (e instanceof BlockedAddressError) {
+        return NextResponse.json({ summary: `${domain} does not resolve to a public website, so it was not fetched.` }, { status: 400 });
+      }
+      // network error or timeout: try the next candidate
     }
   }
 
   return NextResponse.json({
-    summary: `No offers file found on ${domain}. Checked /.well-known/offers.json and /offers.txt. Use the generator to create one.`,
+    summary: `No offers file found on ${domain}. Checked /.well-known/offers.json and /offers.txt. Use the official page generator to create one.`,
   });
 }

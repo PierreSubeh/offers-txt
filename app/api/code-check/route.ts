@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { safeFetchText, BlockedAddressError } from '@/lib/safe-fetch';
+import { clientIp, createRateLimiter } from '@/lib/rate-limit';
 import {
   analyzeFile,
   noFileResult,
@@ -12,30 +13,7 @@ import {
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-// Per IP rate limit: a sliding window held in memory. On serverless this is
-// per instance, which is enough to stop casual abuse of the outbound fetcher.
-const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 12;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) {
-    for (const [key, times] of hits) {
-      if (times.every((t) => now - t >= WINDOW_MS)) hits.delete(key);
-    }
-  }
-  return recent.length > MAX_PER_WINDOW;
-}
-
-function clientIp(req: NextRequest): string {
-  const fwd = req.headers.get('x-forwarded-for');
-  if (fwd) return fwd.split(',')[0].trim();
-  return req.headers.get('x-real-ip') ?? 'unknown';
-}
+const rateLimited = createRateLimiter(12);
 
 // Short cache of fetched files per host, so repeated checks of one store do
 // not refetch it. The store file stays the source of truth.
