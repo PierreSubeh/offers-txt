@@ -11,7 +11,7 @@ export function GET() {
       domain: SITE_HOST,
       contact: 'mailto:hello@xfirm.io',
     },
-    updated: '2026-07-30T12:00:00Z',
+    updated: '2026-12-08T12:00:00Z',
     ttl_hours: 24,
     no_active_codes: true,
     live_offers: [],

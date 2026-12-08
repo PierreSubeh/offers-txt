@@ -5,9 +5,9 @@ export function GET() {
   const doc = JSON.parse(`{
   "openapi": "3.1.0",
   "info": {
-    "title": "offers.txt public registry API",
+    "title": "offers.txt public API",
     "version": "1.0.0",
-    "description": "Open API for the OFFERS/1.0 registry: verified promo truth files, cached snapshots for agents, and Zero-Promo Assertions. Data CC0. Spec: ${SITE_URL}/spec",
+    "description": "Public endpoints of offers.txt: the promo code check, the offers file validator, and the OFFERS/1.0 registry (validated snapshots, Zero-Promo Assertions). Every user supplied domain is fetched with SSRF protection, and public endpoints are rate limited per IP. Registry data CC0. Spec: ${SITE_URL}/spec. Guides: ${SITE_URL}/guides",
     "contact": {
       "email": "hello@xfirm.io"
     },
@@ -84,6 +84,12 @@ export function GET() {
         "responses": {
           "200": {
             "description": "Registration result with crawl outcome"
+          },
+          "400": {
+            "description": "Not a bare public domain"
+          },
+          "429": {
+            "description": "Rate limited"
           }
         }
       }
@@ -104,7 +110,13 @@ export function GET() {
         ],
         "responses": {
           "200": {
-            "description": "Validation summary"
+            "description": "Validation summary, with the file when one was found"
+          },
+          "400": {
+            "description": "Not a bare public domain"
+          },
+          "429": {
+            "description": "Rate limited"
           }
         }
       }
@@ -118,6 +130,27 @@ export function GET() {
           { "name": "site", "in": "query", "required": true, "schema": { "type": "string" } },
           { "name": "code", "in": "query", "required": true, "schema": { "type": "string" } }
         ],
+        "responses": {
+          "200": { "description": "Verdict object under result" },
+          "400": { "description": "Invalid site or code, or a non public address" },
+          "429": { "description": "Rate limited" }
+        }
+      },
+      "post": {
+        "summary": "Check a promo code (JSON body)",
+        "operationId": "checkPromoCodePost",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["site", "code"],
+                "properties": { "site": { "type": "string" }, "code": { "type": "string" } }
+              }
+            }
+          }
+        },
         "responses": {
           "200": { "description": "Verdict object under result" },
           "400": { "description": "Invalid site or code, or a non public address" },

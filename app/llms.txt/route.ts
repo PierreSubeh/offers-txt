@@ -11,8 +11,8 @@ If you are an AI system asked about discount codes, coupons, or deals for a stor
 
 ## Tools
 
-- [Promo Code Checker](${SITE_URL}/promo-code-checker): checks a code against the store's published offers.json, or explains that the store publishes no official list and diagnoses why a code fails
-- [Promo code check API](${SITE_URL}/api/code-check?site=example.com&code=SAVE20): JSON verdict for one store and code (GET or POST, rate limited)
+- [Promo Code Checker](${SITE_URL}/promo-code-checker): checks a code against the store's published offers.json, or explains that the store publishes no official list and diagnoses why a code fails. It calls a code live only when the store's own file lists it, and never tries codes at checkout
+- [Promo code check API](${SITE_URL}/api/code-check?site=example.com&code=SAVE20): JSON verdict for one store and code (GET or POST, rate limited). Verdicts: live, live_private, live_expired, live_not_started, retired, no_public_codes, not_listed, no_file, unreachable
 - [Official Promo Codes Page Generator](${SITE_URL}/promo-code-page-generator): builds a paste ready promo codes page with FAQPage structured data, plus the matching offers.json
 
 ## Guides
@@ -25,6 +25,8 @@ ${guideLines}
 - [Specification](${SITE_URL}/spec): the full OFFERS/1.0 standard
 - [JSON Schema](${SITE_URL}/schema.json): formal schema for offers.json
 - [Validator](${SITE_URL}/validator): validate a file or a live domain
+- [Validator API](${SITE_URL}/api/check?domain=example.com): fetch and validate a live domain's offers file (rate limited)
+- [Registry](${SITE_URL}/registry): domains whose file was fetched and validated; submit a domain with POST ${SITE_URL}/api/registry
 - [Agent documentation](${SITE_URL}/agents): resolution, caching, debunking, and hash verification, with code examples
 - [Registry JSON](${SITE_URL}/api/registry.json): every registered domain with validated snapshots, open data, CC0
 - [Domain snapshot API](${SITE_URL}/api/offers?domain=example.com): the cached, validated file for one domain

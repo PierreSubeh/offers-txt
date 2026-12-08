@@ -105,8 +105,8 @@ export default function PromoCodePageGenerator() {
               <h3>Stale listings can follow a brand for years</h3>
               <p>
                 In 2015 Mary Kay sued RetailMeNot in federal court in Dallas, alleging its listings misled shoppers with
-                coupons and deals Mary Kay said it did not offer. RetailMeNot said it would contest the suit. The case was
-                dismissed that September on the parties&apos; agreed motion.
+                coupons and deals Mary Kay said it did not offer. RetailMeNot said it would contest the suit. That September the parties jointly agreed to dismiss it, saying the
+                dispute was settled; the terms were not disclosed.
               </p>
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function PromoCodePageGenerator() {
             <span className="divider-dot"> · </span>
             <a href="https://martech.org/mary-kay-cosmetics-sues-retailmenot-for-fraud-trademark-infringement/" rel="nofollow noopener">MarTech (Marketing Land)</a>
             <span className="divider-dot"> · </span>
-            <a href={"https://www.courtlistener.com/api/rest/v4/search/?type=r&q=docket_id:6294535"} rel="nofollow noopener">Court docket via CourtListener</a>
+            <a href="https://couponsinthenews.com/2015/09/29/retailmenot-and-mary-kay-settle-coupon-code-fight/" rel="nofollow noopener">Coupons in the News (dismissal)</a>
           </p>
         </div>
       </section>

@@ -35,12 +35,12 @@ export default function Spec() {
           AI assistants and coupon aggregators recommend discount codes for merchants at a scale no merchant
           controls. Many of those codes are expired, scraped, segmented, or invented. Each failed code costs
           the merchant a checkout, a support ticket, or both, and costs the customer trust. This document
-          defines a standard by which any merchant can publish the canonical, machine readable truth about its
+          defines an open standard by which any merchant can publish the canonical, machine readable truth about its
           own promotions, at a predictable location, in a predictable format, with predictable semantics.
         </p>
         <p>
-          The standard's central insight is negative truth. Existing vocabularies can describe a deal that
-          exists; none can assert that no deal exists. OFFERS/1.0 makes the absence of a promotion a
+          The central insight of OFFERS/1.0 is negative truth. Common vocabularies describe deals that
+          exist; they have no field for stating that no deal exists. OFFERS/1.0 makes the absence of a promotion a
           publishable, authoritative, machine readable fact, and pairs it with a public ledger of dead codes so
           consuming systems can actively debunk instead of merely failing to confirm.
         </p>
@@ -272,7 +272,7 @@ export default function Spec() {
 
         <h2 id="zero-promo">5. The Zero-Promo Assertion</h2>
         <p>
-          <code className="inline">no_active_codes</code> is the standard's central primitive. When true, it is
+          <code className="inline">no_active_codes</code> is the central primitive of OFFERS/1.0. When true, it is
           the publisher's authoritative, machine readable statement that no valid public discount code exists
           at the moment given in <code className="inline">updated</code>. It is not a shrug. It is a claim of
           fact, made by the only party positioned to make it, on the domain that proves who is speaking.

@@ -74,7 +74,7 @@ export default function PromoCodeChecker() {
               <div>
                 <h3 className="fieldset-title" style={{ marginTop: 0 }}>It can tell you</h3>
                 <ul className="steps">
-                  <li>Whether the store publishes an official code list at /.well-known/offers.json or /offers.txt.</li>
+                  <li>Whether the store publishes an official code list at <code className="inline">/.well-known/offers.json</code> or <code className="inline">/offers.txt</code>.</li>
                   <li>What that list says about your code: live with its terms and end date, no longer working, or not listed.</li>
                   <li>Whether the store states it has no public codes right now.</li>
                   <li>Whether a private code you hold matches a fingerprint the store published.</li>

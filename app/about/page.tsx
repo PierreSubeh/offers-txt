@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Why offers.txt exists, who invented it, and how the standard is governed.',
+  description: 'Why offers.txt exists, who invented it, and how the format is governed.',
 };
 
 export default function About() {
@@ -30,16 +30,16 @@ export default function About() {
         <p>
           offers.txt makes the merchant the source of record. One file, on the merchant's own domain, states
           what is on offer, what is dead, and, when it is true, that nothing is on offer at all. That last
-          statement, the Zero-Promo Assertion, is the part no other protocol provides: the ability to publish
+          statement, the Zero-Promo Assertion, is the part the format is built around: the ability to publish
           the absence of a deal as a machine readable fact.
         </p>
         <p className="editorial-aside">
-          A promotion without a date is a rumor. The standard exists to end rumors.
+          A promotion without a date is a rumor. offers.txt exists to end rumors.
         </p>
 
         <h2>Why it is built this way</h2>
         <p>
-          The standard assumes nobody's cooperation. It requires no partnership with any AI provider, coupon
+          offers.txt assumes nobody's cooperation. It requires no partnership with any AI provider, coupon
           site, or platform: a static JSON file at a well-known path, readable by any system that chooses to
           look. Consumers get an unambiguous protocol: check the file, honor its TTL, treat its assertions as
           first party truth, and debunk dead codes with dates instead of shrugs.
@@ -48,7 +48,7 @@ export default function About() {
           The guardrails keep the file credible. It is public tier only, so it never leaks segmented or
           personal codes: those can be listed as hashes, verifiable by an agent whose user already holds the
           code, and opaque to everyone else. And every code offer must carry an end date, because a promotion
-          without a date is a rumor, and the standard exists to end rumors.
+          without a date is a rumor, and offers.txt exists to end rumors.
         </p>
 
         <h2>Inventor</h2>

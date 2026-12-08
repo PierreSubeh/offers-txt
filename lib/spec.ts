@@ -270,7 +270,7 @@ export function validateFile(input: unknown): ValidationIssue[] {
     err('$.no_active_codes', 'no_active_codes is true, but live_offers contains code bearing offers. The Zero-Promo Assertion states that no valid public code exists: remove the code offers, or set no_active_codes to false. Code-less sales may remain.');
   }
   if (f.no_active_codes === false && codeBearing.length === 0) {
-    warn('$.live_offers', 'no_active_codes is false, but no live offer carries a code. If there is truly no code right now, set no_active_codes to true: asserting absence is the point of the standard.');
+    warn('$.live_offers', 'no_active_codes is false, but no live offer carries a code. If there is truly no code right now, set no_active_codes to true: asserting absence is the point of OFFERS/1.0.');
   }
 
   return issues;
