@@ -123,7 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <div className="made">
               offers.txt is an open standard, published for anyone to implement without permission or fee.
-              Invented by <a href="https://www.pierresubeh.com">Pierre Subeh</a>. A <a href="https://firstpartytruth.vercel.app">First Party Truth</a> standard, alongside <a href="https://correctionstxt.vercel.app">corrections.txt</a> and <a href="https://darkshare-ooc.vercel.app">Dark Share</a>. Registry data is public domain.
+              Invented by <a href="https://www.pierresubeh.com">Pierre Subeh</a>. A <a href="https://firstpartytruth.vercel.app">First Party Truth</a> standard, alongside <a href="https://correctionstxt.vercel.app">corrections.txt</a> and <a href="https://darkshare-ooc.vercel.app">Dark Share</a>. Registry data is public domain. The code is open source under the MIT license: <a href="https://github.com/PierreSubeh/offers-txt">view it on GitHub</a>.
             </div>
           </div>
         </footer>
